@@ -1,0 +1,425 @@
+/* 作品卡片样式 */
+.work-card {
+    background: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+    position: relative;
+    cursor: pointer;
+}
+
+.work-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.work-card-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.featured-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--color-peach);
+    color: var(--color-text);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: var(--shadow-sm);
+}
+
+.work-image {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.work-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+}
+
+.work-card:hover .work-image img {
+    transform: scale(1.1);
+}
+
+.work-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.work-card:hover .work-overlay {
+    opacity: 1;
+}
+
+.work-overlay-content {
+    text-align: center;
+    color: white;
+}
+
+.work-overlay-content h4 {
+    margin-bottom: var(--space-md);
+    font-size: 1.2rem;
+}
+
+.work-overlay-buttons {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+}
+
+.work-btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.demo-btn {
+    background: white;
+    color: var(--color-text);
+}
+
+.demo-btn:hover {
+    background: var(--color-primary);
+}
+
+.github-btn {
+    background: var(--color-text);
+    color: white;
+}
+
+.github-btn:hover {
+    background: var(--color-primary);
+    color: var(--color-text);
+}
+
+.work-content {
+    padding: var(--space-lg);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-md);
+}
+
+.work-title {
+    font-size: 1.3rem;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.work-category {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.work-description {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--space-lg);
+    flex: 1;
+}
+
+.work-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: var(--space-lg);
+}
+
+.work-tech {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+}
+
+.work-footer {
+    margin-top: auto;
+}
+
+.work-detail-btn {
+    width: 100%;
+    padding: 10px;
+    background: var(--color-primary);
+    color: var(--color-text);
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition-fast);
+}
+
+.work-detail-btn:hover {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-sm);
+}
+
+/* 作品详情模态框样式 */
+.work-detail-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: var(--space-md);
+}
+
+.work-detail-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.work-detail-content {
+    background: var(--color-bg);
+    border-radius: var(--radius-xl);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    box-shadow: var(--shadow-lg);
+}
+
+.work-detail-modal.active .work-detail-content {
+    transform: translateY(0);
+}
+
+.work-detail-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-fast);
+}
+
+.work-detail-close:hover {
+    background: var(--color-bg-alt);
+}
+
+.work-detail-header {
+    padding: var(--space-2xl) var(--space-2xl) var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.work-detail-header h2 {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.work-detail-meta {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.work-detail-category {
+    background: var(--color-primary);
+    color: var(--color-text);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.work-detail-featured {
+    background: var(--color-peach);
+    color: var(--color-text);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.work-detail-body {
+    padding: var(--space-2xl);
+}
+
+.work-detail-image {
+    margin-bottom: var(--space-2xl);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.work-detail-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.work-detail-description {
+    margin-bottom: var(--space-2xl);
+}
+
+.work-detail-description h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-md);
+    color: var(--color-primary);
+}
+
+.work-detail-description p {
+    line-height: 1.7;
+    color: var(--color-text);
+}
+
+.work-detail-technologies {
+    margin-bottom: var(--space-2xl);
+}
+
+.work-detail-technologies h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-md);
+    color: var(--color-primary);
+}
+
+.work-detail-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.work-detail-tech {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.work-detail-links h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-md);
+    color: var(--color-primary);
+}
+
+.work-detail-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.work-detail-btn {
+    padding: 12px 24px;
+    border-radius: var(--radius-full);
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all var(--transition-fast);
+    border: none;
+    cursor: pointer;
+}
+
+.work-detail-btn.demo-btn {
+    background: var(--color-primary);
+    color: var(--color-text);
+}
+
+.work-detail-btn.github-btn {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.work-detail-btn.close-btn {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+}
+
+.work-detail-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .work-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-sm);
+    }
+
+    .work-detail-content {
+        max-height: 95vh;
+    }
+
+    .work-detail-header {
+        padding: var(--space-xl) var(--space-xl) var(--space-lg);
+    }
+
+    .work-detail-body {
+        padding: var(--space-xl);
+    }
+
+    .work-detail-buttons {
+        flex-direction: column;
+    }
+
+    .work-detail-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+

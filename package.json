@@ -1,0 +1,21 @@
+{
+  "name": "last",
+  "version": "1.0.0",
+  "description": "可爱风格个人博客 - HTML/CSS/JS/TS原生实现",
+  "main": "index.js",
+  "scripts": {
+    "dev": "live-server --watch=./",
+    "build:ts": "tsc",
+    "watch:ts": "tsc --watch",
+    "start": "npm run build:ts && npm run dev",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["blog", "personal", "html", "css", "typescript"],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "live-server": "^1.2.2"
+  }
+}

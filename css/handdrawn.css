@@ -1,0 +1,608 @@
+/* 手绘涂鸦风格 - 覆盖样式 */
+/* 可爱圆润手写风格，无纸张纹理，中度随机 */
+
+/* 覆盖字体变量为手写字体 */
+:root {
+    --font-heading: 'Caveat', cursive;      /* 流畅手写标题 */
+    --font-body: 'Indie Flower', cursive;   /* 可爱圆润正文 */
+    --font-mono: 'Courier New', monospace;  /* 代码保持等宽 */
+    
+    /* 手绘风格圆角 - 不规则感 */
+    --radius-doodle-sm: 12px 8px 15px 10px;    /* 左上 右上 右下 左下 */
+    --radius-doodle-md: 20px 15px 25px 10px;
+    --radius-doodle-lg: 30px 20px 35px 15px;
+    --radius-doodle-xl: 40px 25px 45px 20px;
+    
+    /* 手绘阴影 - 多重偏移模拟马克笔 */
+    --shadow-doodle-sm: 
+        0 4px 0 var(--color-mint),
+        2px 6px 0 rgba(0, 0, 0, 0.1);
+    --shadow-doodle-md: 
+        0 6px 0 var(--color-lavender),
+        3px 9px 0 rgba(0, 0, 0, 0.1);
+    --shadow-doodle-lg: 
+        0 8px 0 var(--color-peach),
+        4px 12px 0 rgba(0, 0, 0, 0.1);
+    
+    /* 手绘边框 - 波浪线效果 */
+    --border-doodle: 3px solid var(--color-text);
+    
+    /* 随机旋转范围 */
+    --rotate-min: -3deg;
+    --rotate-max: 3deg;
+    
+    /* 随机偏移范围 */
+    --offset-min: -10px;
+    --offset-max: 10px;
+}
+
+/* 暗色主题调整 */
+[data-theme="dark"] {
+    --shadow-doodle-sm: 
+        0 4px 0 var(--color-mint),
+        2px 6px 0 rgba(0, 0, 0, 0.3);
+    --shadow-doodle-md: 
+        0 6px 0 var(--color-lavender),
+        3px 9px 0 rgba(0, 0, 0, 0.3);
+    --shadow-doodle-lg: 
+        0 8px 0 var(--color-peach),
+        4px 12px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ===== 基础元素手绘化 ===== */
+
+/* 标题手写效果 */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+    transform: rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * 0.2));
+}
+
+/* 正文手写效果 */
+body {
+    font-family: var(--font-body);
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+}
+
+/* 链接手绘下划线 */
+a {
+    text-decoration: none;
+    position: relative;
+    color: var(--color-primary);
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ===== 头部手绘改造 ===== */
+
+/* 取消原有边框，改为手绘下划线 */
+.header {
+    border-bottom: var(--border-doodle);
+    padding: var(--space-xl) 0;
+    transform: translateY(calc(var(--offset-min) + (var(--offset-max) - var(--offset-min)) * 0.1));
+}
+
+/* logo手写强调 */
+.logo-text {
+    font-size: 2.5rem;
+    transform: rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * 0.3));
+    text-shadow: 2px 2px 0 var(--color-powder-blue);
+}
+
+/* 导航项随机旋转 */
+.nav-item {
+    transform: rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * var(--rotation)));
+}
+
+/* 为每个导航项添加不同的旋转角度 */
+.nav-item:nth-child(1) { --rotation: 0.1; }
+.nav-item:nth-child(2) { --rotation: 0.3; }
+.nav-item:nth-child(3) { --rotation: 0.5; }
+.nav-item:nth-child(4) { --rotation: 0.7; }
+
+.nav-link {
+    border-radius: var(--radius-doodle-md);
+    padding: var(--space-sm) var(--space-lg);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link::after {
+    display: none;
+}
+
+.nav-link:hover {
+    border: 2px solid var(--color-primary);
+    transform: translateY(-4px) rotate(1deg) scale(1.05);
+    box-shadow: var(--shadow-doodle-sm);
+}
+
+.nav-link.active {
+    border: 2px solid var(--color-primary);
+    box-shadow: var(--shadow-doodle-sm);
+}
+
+/* 主题切换按钮手绘化 */
+.exchange {
+    border-radius: var(--radius-doodle-md);
+    border: var(--border-doodle);
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-bg-alt);
+    transform: rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * 0.4));
+}
+
+.exchange:hover {
+    transform: rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * 0.6)) scale(1.1);
+    box-shadow: var(--shadow-doodle-sm);
+}
+
+/* 按钮手绘化 */
+.btn {
+    border-radius: var(--radius-doodle-md);
+    border: var(--border-doodle);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    transform: rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * 0.2));
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-5px) rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * 0.3));
+    box-shadow: var(--shadow-doodle-md);
+}
+
+.btn-primary {
+    background: white;
+    color: var(--color-text);
+}
+
+.section {
+    transform: translateY(calc(var(--offset-min) + (var(--offset-max) - var(--offset-min)) * 0.1));
+}
+
+/* ===== 手绘动画扩展 ===== */
+
+/* 铅笔抖动动画 */
+@keyframes pencilShake {
+    0%, 100% {
+        transform: translateX(0) rotate(0);
+    }
+    25% {
+        transform: translateX(-2px) rotate(-1deg);
+    }
+    75% {
+        transform: translateX(2px) rotate(1deg);
+    }
+}
+
+/* 应用于可交互元素 */
+.btn:hover,
+.nav-link:hover {
+    animation: pencilShake 0.3s ease;
+}
+
+/* ===== 作品卡片手绘化 ===== */
+.work-card {
+    border-radius: var(--radius-doodle-lg);
+    border: var(--border-doodle);
+    background: var(--color-bg-card);
+    overflow: hidden;
+    transform: rotate(calc(var(--rotate-min) + (var(--rotate-max) - var(--rotate-min)) * var(--rotation, 0.1)));
+    transition: all 0.4s ease;
+    box-shadow: var(--shadow-doodle-md);
+    position: relative;
+}
+
+/* 为作品卡片添加随机旋转 */
+.work-card:nth-child(1) { --rotation: 0.1; }
+.work-card:nth-child(2) { --rotation: 0.3; }
+.work-card:nth-child(3) { --rotation: 0.5; }
+.work-card:nth-child(4) { --rotation: 0.7; }
+.work-card:nth-child(5) { --rotation: 0.9; }
+.work-card:nth-child(6) { --rotation: 0.2; }
+.work-card:nth-child(7) { --rotation: 0.4; }
+.work-card:nth-child(8) { --rotation: 0.6; }
+
+/* 精选徽章手绘化 */
+.featured-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--color-peach);
+    color: var(--color-text);
+    padding: 6px 15px;
+    border-radius: var(--radius-doodle-sm);
+    border: 2px solid var(--color-text);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 2;
+    transform: rotate(15deg);
+    box-shadow: var(--shadow-doodle-sm);
+}
+
+.work-image {
+    border-bottom: var(--border-doodle);
+    position: relative;
+    overflow: hidden;
+}
+
+.work-image img {
+    transition: transform 0.5s ease;
+}
+
+.work-card:hover .work-image img {
+    transform: scale(1.1);
+}
+
+/* 作品遮罩手绘化 */
+.work-overlay {
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.work-card:hover .work-overlay {
+    opacity: 1;
+}
+
+.work-overlay-content h4 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: var(--space-md);
+}
+
+.work-overlay-buttons {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.work-btn {
+    border-radius: var(--radius-doodle-sm);
+    border: 2px solid white;
+    padding: 8px 16px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.demo-btn {
+    background: white;
+    color: var(--color-text);
+}
+
+.demo-btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.github-btn {
+    background: transparent;
+    color: white;
+}
+
+.github-btn:hover {
+    background: var(--color-primary);
+    color: var(--color-text);
+    border-color: var(--color-primary);
+}
+
+.work-content {
+    padding: var(--space-lg);
+}
+
+.work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-md);
+}
+
+.work-title {
+    font-size: 1.4rem;
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.work-category {
+    border-radius: var(--radius-doodle-sm);
+    border: 1px solid var(--color-primary);
+    padding: 4px 12px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    background: var(--color-bg-alt);
+    white-space: nowrap;
+}
+
+.work-description {
+    color: var(--color-text-light);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: var(--space-md);
+}
+
+.work-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: var(--space-lg);
+}
+
+.work-tech {
+    border-radius: var(--radius-doodle-sm);
+    border: 1px solid var(--color-border);
+    padding: 4px 10px;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    background: var(--color-bg-alt);
+}
+
+.work-footer {
+    margin-top: auto;
+}
+
+.work-detail-btn {
+    width: 100%;
+    border-radius: var(--radius-doodle-md);
+    border: var(--border-doodle);
+    background: var(--color-primary);
+    color: var(--color-text);
+    padding: var(--space-sm);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.work-detail-btn:hover {
+    transform: translateY(-3px) rotate(1deg);
+    box-shadow: var(--shadow-doodle-sm);
+}
+
+/* 作品详情模态框手绘化 */
+.work-detail-modal {
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+}
+
+.work-detail-content {
+    border-radius: var(--radius-doodle-xl);
+    border: var(--border-doodle);
+    background: var(--color-bg);
+    max-width: 800px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-doodle-lg);
+    position: relative;
+}
+
+.work-detail-close {
+    border-radius: 50%;
+    border: var(--border-doodle);
+    background: var(--color-bg-alt);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+.work-detail-close:hover {
+    background: var(--color-primary);
+    transform: rotate(90deg);
+}
+
+.work-detail-header {
+    padding: var(--space-2xl) var(--space-2xl) var(--space-lg);
+    border-bottom: var(--border-doodle);
+}
+
+.work-detail-header h2 {
+    font-size: 2.2rem;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: var(--space-sm);
+    transform: rotate(-0.5deg);
+}
+
+.work-detail-meta {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.work-detail-category {
+    border-radius: var(--radius-doodle-md);
+    border: 2px solid var(--color-primary);
+    padding: 6px 16px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    background: var(--color-primary);
+    color: var(--color-text);
+}
+
+.work-detail-featured {
+    border-radius: var(--radius-doodle-md);
+    border: 2px solid var(--color-peach);
+    padding: 6px 16px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    background: var(--color-peach);
+    color: var(--color-text);
+}
+
+.work-detail-body {
+    padding: var(--space-2xl);
+}
+
+.work-detail-image {
+    border-radius: var(--radius-doodle-lg);
+    border: var(--border-doodle);
+    overflow: hidden;
+    margin-bottom: var(--space-2xl);
+}
+
+.work-detail-description h3,
+.work-detail-technologies h3,
+.work-detail-links h3 {
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+    transform: rotate(-0.3deg);
+}
+
+.work-detail-description p {
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+.work-detail-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.work-detail-tech {
+    border-radius: var(--radius-doodle-sm);
+    border: 2px solid var(--color-primary);
+    padding: 8px 16px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    background: var(--color-bg-alt);
+}
+
+.work-detail-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.work-detail-btn {
+    border-radius: var(--radius-doodle-md);
+    border: var(--border-doodle);
+    padding: 12px 24px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.work-detail-btn.demo-btn {
+    background: var(--color-primary);
+    color: var(--color-text);
+}
+
+.work-detail-btn.github-btn {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.work-detail-btn.close-btn {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+}
+
+.work-detail-btn:hover {
+    transform: translateY(-3px) rotate(1deg);
+    box-shadow: var(--shadow-doodle-sm);
+}
+
+/* ===== 响应式调整 ===== */
+
+/* 在小屏幕上减少旋转效果 */
+@media (max-width: 768px) {
+    :root {
+        --rotate-min: -1deg;
+        --rotate-max: 1deg;
+        --offset-min: -5px;
+        --offset-max: 5px;
+    }
+    
+
+}
+
+/* 在非常小的屏幕上移除大部分旋转 */
+@media (max-width: 480px) {
+    :root {
+        --rotate-min: -0.5deg;
+        --rotate-max: 0.5deg;
+    }
+    
+    .nav-item,
+    .btn {
+        transform: none !important;
+    }
+    
+    .nav-link:hover,
+    .btn:hover {
+        transform: translateY(-3px) !important;
+    }
+}
+

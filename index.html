@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shu的blog | 首页</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/handdrawn.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bigbox">
+        <header class="header">
+            <div class="log">
+                <h1 class="log-text">
+                    <i class="fas fa-heart"></i> Shu的博客
+                </h1>
+                <p class="log-two">记录生活和学习的个人小角落~</p>
+            </div>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> 首页</a></li>
+                    <li class="nav-item"><a href="works.html" class="nav-link"><i class="fas fa-code"></i> 作品</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link"><i class="fas fa-envelope"></i> 联系我</a></li>
+                </ul>
+            </nav>
+
+            <button class="exchange" id="themetoggle">
+                <i class="fas fa-moon"></i>
+                <span class="theme-text">暗色模式</span>
+            </button>
+        </header>
+
+        <div class="two-box">
+            <!--左侧-->
+            <aside class="sidebar-left">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle">
+                            <img src="Audio/photo/fll.jpg" alt="我的头像" class="avatar-img">
+                        </div>
+                        <div class="avatar-decoration avatar-decoration-1"></div>
+                        <div class="avatar-decoration avatar-decoration-2"></div>
+                        <div class="avatar-decoration avatar-decoration-3"></div>
+                    </div>
+                    <div class="profile-info">
+                        <h2 class="profile-name">Shu</h2>
+                        <p class="profile-title">我叫Shu/久书</p>
+                        <p class="profile-bio">热爱拍照，创造的一个女孩子，嘻嘻</p>
+                    </div>
+
+                    <div class="profile-skills">
+                        <h3><i class="fas fa-star"></i> 技能</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">React</span>
+                        </div>
+                    </div>
+
+                    <div class="music-player">
+                        <h3><i class="fas fa-music"></i> 音乐</h3>
+                        <div class="player-controls">
+                            <div class="player-info">
+                                <div class="song-title">喜欢的歌</div>
+                                <div class="song-artist">Shu</div>
+                            </div>
+                            <div class="player-buttons">
+                                <button class="player-btn prev-btn" title="上一首">
+                                    <i class="fas fa-step-backward"></i>
+                                </button>
+                                <button class="player-btn play-btn" title="播放">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="player-btn next-btn" title="下一首">
+                                    <i class="fas fa-step-forward"></i>
+                                </button>
+                            </div>
+                            <div class="player-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="time-display">
+                                    <span class="current-time">0:00</span>
+                                    <span class="total-time">3:45</span>
+                                </div>
+                            </div>
+                            <div class="volume-control">
+                                <button class="volume-btn" title="静音">
+                                    <i class="fas fa-volume-up"></i>
+                                </button>
+                                <div class="volume-slider">
+                                    <div class="volume-bar">
+                                        <div class="volume-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 联系方式卡片 (水平图标网格) -->
+                    <div class="contact-card">
+                        <h3><i class="fas fa-share-alt"></i> 联系我</h3>
+                        <div class="contact-icons-grid">
+                            <!-- 将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 中间主区 -->
+            <main class="middle-content">
+                <!-- 便利贴区域 -->
+                <section class="sticky-notes-section card">
+                    <h3><i class="fas fa-sticky-note"></i> 我的便利贴</h3>
+                    <div class="sticky-notes-grid">
+                        <!-- 将通过JavaScript动态生成 -->
+                    </div>
+                    <div class="sticky-notes-controls">
+                        <button class="btn add-sticky-btn">
+                            <i class="fas fa-plus"></i> 添加便利贴
+                        </button>
+                        <div class="color-picker">
+                            <!-- 将通过JavaScript动态生成颜色选择器 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 更新日志时间线 -->
+                <section class="update-logs-section card">
+                    <h3><i class="fas fa-history"></i> 更新日志</h3>
+                    <div class="update-timeline">
+                        <!-- 将通过JavaScript动态生成 -->
+                    </div>
+                </section>
+            </main>
+
+            <!-- 右侧栏 -->
+            <aside class="sidebar-right">
+                <!-- 像素绘画游戏 (调整尺寸为300×300) -->
+                <article class="card game-card" id="pixelArtGame">
+                    <h3><i class="fas fa-paint-brush"></i> 像素艺术</h3>
+                    <div class="pixel-game-container">
+                        <canvas id="pixelCanvas" width="220" height="220"></canvas>
+                        <div class="color-palette"></div>
+                        <div class="game-controls">
+                            <button class="game-btn clear-btn">清空画布</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 数字时钟 -->
+                <article class="card clock-card">
+                    <h3><i class="fas fa-clock"></i> 当前时间</h3>
+                    <div class="digital-clock" id="digitalClock">
+                        <div class="clock-time">--:--:--</div>
+                        <div class="clock-date">加载中...</div>
+                    </div>
+                </article>
+            </aside>
+        </div>
+
+        <!-- 模态框容器 -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <div class="modal-body" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script type="module" src="js/dist/main.js"></script>
+</body>
+</html>
